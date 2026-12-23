@@ -49,9 +49,10 @@ async function recibir(u, error) {
   if (error) {
     mensaje.value =
       error.code === 'NOT_AUTHORIZED'
-        ? 'Se necesita permiso de ubicación. Actívalo en los ajustes.'
+        ? 'Activa la ubicación del teléfono y permite a la app usar tu ubicación precisa en los ajustes.'
         : error.message
-    await terminar()
+    if (puntos.value.length) await terminar()
+    else await cancelar()
     return
   }
   const ultimo = puntos.value.at(-1)
@@ -69,6 +70,17 @@ export async function terminar() {
   fin.value = Date.now()
   estado.value = 'guardar'
   await BackgroundGeolocation.removeWatcher({ id: seguimiento })
+}
+
+// Si no se alcanzó a registrar nada, no hay recorrido que guardar
+async function cancelar() {
+  if (idSeguimiento === null) return
+  const cancelado = id
+  const seguimiento = idSeguimiento
+  idSeguimiento = null
+  estado.value = 'libre'
+  await BackgroundGeolocation.removeWatcher({ id: seguimiento })
+  await db.borrarRecorrido(cancelado)
 }
 
 export async function guardar() {

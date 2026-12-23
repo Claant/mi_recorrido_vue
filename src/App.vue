@@ -1,6 +1,8 @@
 <script setup>
 import { onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import { Capacitor } from '@capacitor/core'
+import { App } from '@capacitor/app'
 import { estado, mensaje, recuperar } from './store/recorrido.js'
 
 const router = useRouter()
@@ -9,7 +11,20 @@ onMounted(recuperar)
 // Al empezar, terminar o recuperar un recorrido se muestra su pantalla
 watch(estado, (e) => {
   if (e !== 'libre') router.replace({ name: e })
+  // Se canceló sin registrar nada (por ejemplo, sin permiso de ubicación)
+  else if (router.currentRoute.value.name === 'curso') router.replace({ name: 'inicio' })
 })
+
+// Botón "atrás" de Android. En las demás pantallas la app se minimiza en vez de cerrarse,
+// porque al cerrarse se deja de registrar el recorrido
+const anterior = { resumen: 'historial', historial: 'inicio' }
+if (Capacitor.getPlatform() === 'android') {
+  App.addListener('backButton', () => {
+    const destino = anterior[router.currentRoute.value.name]
+    if (destino) router.replace({ name: destino })
+    else App.minimizeApp()
+  })
+}
 </script>
 
 <template>

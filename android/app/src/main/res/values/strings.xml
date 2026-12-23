@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mi Recorrido</string>
+    <string name="title_activity_main">Mi Recorrido</string>
+    <string name="package_name">cl.mirecorrido.app</string>
+    <string name="custom_url_scheme">cl.mirecorrido.app</string>
+    <!-- Notificación que se muestra mientras se registra un recorrido -->
+    <string name="capacitor_background_geolocation_notification_channel_name">Recorrido en curso</string>
+    <string name="capacitor_background_geolocation_notification_icon">drawable/ic_notificacion</string>
+    <string name="capacitor_background_geolocation_notification_color">#0b6b5d</string>
+</resources>
