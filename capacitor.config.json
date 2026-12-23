@@ -1,0 +1,6 @@
+{
+  "appId": "cl.mirecorrido.app",
+  "appName": "Mi Recorrido",
+  "webDir": "dist",
+  "android": { "useLegacyBridge": true, "appendUserAgent": "MiRecorrido/0.3" }
+}

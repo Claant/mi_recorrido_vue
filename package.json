@@ -1,0 +1,30 @@
+{
+  "name": "mi-recorrido",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "android": "vite build && cap sync android && cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/background-geolocation": "^1.3.2",
+    "@capacitor-community/sqlite": "^8.1.1",
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/local-notifications": "^8.3.2",
+    "@capacitor/share": "^8.0.4",
+    "jeep-sqlite": "2.8.0",
+    "jspdf": "^4.2.1",
+    "leaflet": "^1.9.4",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.0.0"
+  }
+}
