@@ -1,0 +1,14 @@
+node_modules
+dist
+.env
+
+# Firma de la app: guardar una copia fuera del repositorio
+*.jks
+*.keystore
+
+# Resultados de compilar en Android Studio
+android/app/release/
+android/.kotlin/
+
+# Guarda el número de serie del teléfono conectado
+android/.idea/deploymentTargetSelector.xml
